@@ -36,6 +36,10 @@ The source should read `PULSE(0 5 1m 1u 1u 5m 10m)`. LTspice interprets a period
 
 On Windows, press **Ctrl+R** while holding a component to rotate it. In current versions, **M** picks up an existing component and **S** stretches its wires as you move it. Older versions use **F7** for Move and **F8** for Drag.
 
+![LTspice RC circuit with the schematic below and input and capacitor voltages plotted above](images/circuit-simulation/ltspice-rc.webp)
+
+*LTspice example showing one charging and discharging cycle. This screenshot uses a period of `10` seconds. Enter `10m` as shown in the steps above to see a second rising edge near 11 ms.*
+
 ## 3. Build and run it in CircuitJS
 
 1. Open [CircuitJS](https://www.falstad.com/circuit/circuitjs.html) and choose **File → New Blank Circuit**.
@@ -57,6 +61,10 @@ On Windows, press **Ctrl+R** while holding a component to rotate it. In current 
 | Rise/Fall Time, if shown | 0 s for this example |
 
 To remove a part or wire, right-click it and choose **Delete** if available, or **Cut**. To create a scope that sits next to the circuit drawing, use **View in New Undocked Scope** when available.
+
+![CircuitJS RC circuit, Pulse source settings, and scope traces for the capacitor and input](images/circuit-simulation/circuitjs-pulse.webp)
+
+*CircuitJS with the Pulse settings open. The scope on the left shows the capacitor charging and discharging, and the scope on the right shows the 0–5 V input.*
 
 ## 4. Check the plots
 
