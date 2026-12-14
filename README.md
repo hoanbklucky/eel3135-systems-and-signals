@@ -114,6 +114,8 @@ frequency response and Fourier analysis
 
 ## Suggested software
 
+- [Circuit simulation with LTspice and CircuitJS](docs/circuit_simulation.md) walks through an RC low-pass circuit, compares simulated waveforms with hand calculations, and explains how transient solvers calculate circuit voltages and currents.
+
 The reading modules require no software. Optional examples can be checked with Python, NumPy, SciPy, and Matplotlib. Software should verify reasoning rather than replace it.
 
 ## Contributing
