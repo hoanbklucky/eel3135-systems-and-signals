@@ -40,15 +40,16 @@ On Windows, press **Ctrl+R** while holding a component to rotate it. In current 
 
 1. Open [CircuitJS](https://www.falstad.com/circuit/circuitjs.html) and choose **File → New Blank Circuit**.
 2. From the **Draw** menu, add a **two-terminal voltage source**, resistor, capacitor, ground, and wires. Set the resistor to **1 kΩ** and capacitor to **1 µF**. Use the same connections as in LTspice.
-3. Right-click the source and choose **Edit**. Select **Square Wave** and apply the settings below. The high and low levels are the DC offset plus and minus the amplitude shown as **Max Voltage**.
+3. Right-click the source and choose **Edit**. Select **Pulse** and apply the settings below. The low level is the **DC Offset** (0 V), and the high level is the offset plus **Max Voltage** (5 V). These match the initial and pulsed voltages in LTspice.
 4. Right-click the source and choose **View in New Scope** (or **View in Scope**, depending on the version). Do the same for the capacitor. If a scope shows current as well, use its right-click options to display voltage only. You can also use **Add to Existing Scope** to compare the two voltages in one plot.
 5. Click **Run / Stop** if the simulator is paused. Compare the waveforms over several cycles. Align the rising edges when comparing the tools because the LTspice example starts with a 1 ms delay.
 
-| Square-wave setting | Value |
+| Pulse setting | Value |
 | --- | --- |
+| Waveform | Pulse |
 | Specify As, if shown | Frequency/Duty Cycle |
-| Max Voltage | 2.5 V |
-| DC Offset | 2.5 V |
+| Max Voltage | 5 V |
+| DC Offset | 0 V |
 | Frequency | 100 Hz |
 | Duty Cycle | 50% |
 | Phase Offset | 0° |
@@ -59,7 +60,7 @@ To remove a part or wire, right-click it and choose **Delete** if available, or 
 
 ## 4. Check the plots
 
-- **Input:** A square wave between 0 V and 5 V. In LTspice, the first two rising edges occur near 1 ms and 11 ms. A CircuitJS setting of **Max Voltage = 5 V** and **DC Offset = 0 V** instead produces a square wave between −5 V and +5 V.
+- **Input:** A square wave between 0 V and 5 V. In LTspice, the first two rising edges occur near 1 ms and 11 ms. If CircuitJS shows −5 V to +5 V, check that the waveform is set to **Pulse**. The **Square Wave** option uses **Max Voltage** as the amplitude on either side of the offset.
 - **Capacitor voltage:** The output rises and falls exponentially. Here $\tau=RC=1\,\mathrm{ms}$. Starting from 0 V, the capacitor should reach about **3.16 V** one time constant after a 5 V rising edge, around **2 ms** on the first LTspice pulse. After repeated cycles, it should swing between roughly **0.033 V and 4.967 V**.
 - **Resistor voltage:** A trace with positive and negative spikes that decay toward zero is consistent with measuring $v_{\mathrm{in}}-v_{\mathrm{out}}$ across the resistor. In LTspice, **Add Trace** with `V(in,out)` to see it. In CircuitJS, scope the resistor to compare it with the capacitor.
 - **Try changing one value:** Predict what happens when you double the capacitance to $2\,\mu\mathrm{F}$, then rerun. The time constant doubles, so the output gets less time, measured in time constants, to approach 0 V or 5 V during each half-cycle.
