@@ -38,7 +38,7 @@ On Windows, press **Ctrl+R** while holding a component to rotate it. In current 
 
 ![LTspice RC circuit with the schematic below and input and capacitor voltages plotted above](images/circuit-simulation/ltspice-rc.webp)
 
-*LTspice example showing one charging and discharging cycle. This screenshot uses a period of `10` seconds. Enter `10m` as shown in the steps above to see a second rising edge near 11 ms.*
+*LTspice transient simulation with a 10 ms pulse period. The green input rises near 1 ms and 11 ms. The blue capacitor voltage rises and falls exponentially.*
 
 ## 3. Build and run it in CircuitJS
 
